@@ -6,9 +6,9 @@ import json
 import subprocess
 import pytest
 from jsonschema import validate
-import main
-import merkle_proof
-import util
+from rekor_monitor import main
+from rekor_monitor import merkle_proof
+from rekor_monitor import util
 
 # Helper to catch SystemExit and other exceptions without crashing pytest
 def run_safe(func, *args, **kwargs):
