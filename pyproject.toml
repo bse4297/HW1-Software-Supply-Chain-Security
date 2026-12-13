@@ -34,5 +34,4 @@ dev = [
 exclude = ["tests/"]
 
 [tool.ruff.lint]
-[tool.ruff.lint]
 ignore = ["BLE001", "RUF015", "FURB161", "EXE001"]
