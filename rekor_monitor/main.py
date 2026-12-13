@@ -1,16 +1,18 @@
 import argparse
-import requests
 import base64
 import json
 import os
 import sys
-from rekor_monitor.util import extract_public_key, verify_artifact_signature
+
+import requests
+
 from rekor_monitor.merkle_proof import (
     DefaultHasher,
+    compute_leaf_hash,
     verify_consistency,
     verify_inclusion,
-    compute_leaf_hash,
 )
+from rekor_monitor.util import extract_public_key, verify_artifact_signature
 
 
 def get_log_entry(log_index, debug=False):
@@ -18,7 +20,7 @@ def get_log_entry(log_index, debug=False):
         raise ValueError("Log index must be a positive integer.")
 
     url = f"https://rekor.sigstore.dev/api/v1/log/entries?logIndex={log_index}"
-    response = requests.get(url)
+    response = requests.get(url, timeout=10)
     response.raise_for_status()
 
     data = response.json()
@@ -31,7 +33,7 @@ def get_verification_proof(log_index, debug=False):
         raise ValueError("Log index must be a positive integer.")
 
     url = f"https://rekor.sigstore.dev/api/v1/log/entries?logIndex={log_index}"
-    response = requests.get(url)
+    response = requests.get(url, timeout=10)
     response.raise_for_status()
 
     data = response.json()
@@ -81,7 +83,7 @@ def inclusion(log_index, artifact_filepath, debug=False):
 
 def get_latest_checkpoint(debug=False):
     url = "https://rekor.sigstore.dev/api/v1/log"
-    response = requests.get(url)
+    response = requests.get(url, timeout=10)
     response.raise_for_status()
 
     checkpoint_data = response.json()
@@ -127,7 +129,7 @@ def consistency(prev_checkpoint, debug=False):
 
     # Issue #3 Fix: Add treeID to the Rekor proof URL
     url = f"https://rekor.sigstore.dev/api/v1/log/proof?firstSize={first_size}&lastSize={last_size}&treeID={latest_checkpoint['treeID']}"
-    response = requests.get(url)
+    response = requests.get(url, timeout=10)
     response.raise_for_status()
 
     proof_data = response.json()
