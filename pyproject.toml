@@ -1,16 +1,19 @@
 [project]
-name = "hw1-software-supply-chain-security"
+name = "rekor-monitor-bse4297"
 version = "0.1.0"
-description = "bse4297 HW"
+description = "A transparency log verification monitor for Sigstore Rekor"
 authors = [
-    {name = "BuysChips",email = "43148665+BuysChips@users.noreply.github.com"}
+    {name = "BuysChips", email = "43148665+BuysChips@users.noreply.github.com"}
 ]
-requires-python = ">=3.10"
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
 dependencies = [
     "requests (>=2.34.2,<3.0.0)",
     "cryptography (>=50.0.2,<51.0.0)"
 ]
 
+[tool.poetry]
+packages = [{ include = "rekor_monitor" }]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
@@ -23,5 +26,6 @@ dev = [
     "bandit (>=1.9.4,<2.0.0)",
     "pytest (>=9.1.1,<10.0.0)",
     "pytest-cov (>=7.1.0,<8.0.0)",
-    "jsonschema (>=4.26.0,<5.0.0)"
+    "jsonschema (>=4.26.0,<5.0.0)",
+    "cyclonedx-bom (>=9.0.2,<10.0.0)"
 ]

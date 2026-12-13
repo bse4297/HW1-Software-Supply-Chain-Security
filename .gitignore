@@ -18,3 +18,9 @@ checkpoint.json
 # Secrets and environment variables
 .env
 .secret
+dist/
+*.whl
+*.tar.gz
+
+sbom.json
+sbom.bundle.json
