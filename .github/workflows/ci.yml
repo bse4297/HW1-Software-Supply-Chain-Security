@@ -31,14 +31,10 @@ jobs:
         run: poetry install --with dev
 
       - name: Code Formatting Check (Ruff)
-        uses: astral-sh/ruff-action@v3
-        with:
-          args: "format --check"
+        run: poetry run ruff format --check .
 
       - name: Lint Check (Ruff)
-        uses: astral-sh/ruff-action@v3
-        with:
-          args: "check"
+        run: poetry run ruff check .
 
       - name: SAST Scan (Bandit)
         run: poetry run bandit -r rekor_monitor
